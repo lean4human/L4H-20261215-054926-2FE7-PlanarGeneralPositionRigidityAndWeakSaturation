@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1.5. Let G be a minimally 2-rigid graph. Then G is K4-weakly saturated if\nand only if every general-position realization of G in R2 is infinitesimally rigid.",
+      "id": "planar-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ G : SimpleGraph (Fin n),\n    G.edgeSet.ncard = 2*n - 3 →\n    (∀ p : Fin n → Fin 2 → ℝ,\n      AlgebraicIndependent ℚ (fun z : Fin n × Fin 2 => p z.1 z.2) → rankRigid G p) →\n    (Relation.ReflTransGen (completesClique 2) G ⊤ ↔\n      ∀ p : Fin n → Fin 2 → ℝ,\n        (∀ S : Finset (Fin n), S.card ≤ 3 →\n          AffineIndependent ℝ (fun i : ↥S => p i.val)) → rankRigid G p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f863a3b29c5eb4a62178b61e4e0e5b71fe70f861",
+  "reading": {
+    "en": {
+      "contribution": "A planar converse for weak saturation by four-cliques.",
+      "credit": "Dubin and Peled prove the converse in Section 4.2 and cite Kalai for the forward implication.",
+      "motivation": "The planar converse and the forward implication together characterize minimal planar rigidity with universal rank in general position.",
+      "statement": "The graph can be completed one missing edge at a time, each creating a new $K_4$, if and only if every planar placement in general position gives rank $2n-3$. General position requires affine independence on each set of at most three vertices.",
+      "title": "A planar converse for weak saturation by four-cliques"
+    },
+    "zh": {
+      "contribution": "平面极小刚性图的四阶团弱饱和判据。",
+      "credit": "Dubin 和 Peled 在第 4.2 节证明逆向，正向来自 Kalai。",
+      "motivation": "平面上的逆命题是理解更高维猜想的起点。",
+      "statement": "图能逐条补齐缺边且每次都形成新的 $K_4$，当且仅当每个一般位置平面实现都使刚性矩阵的秩等于 $2n-3$。一般位置要求任意至多三个顶点的像仿射无关。",
+      "title": "平面极小刚性图的四阶团弱饱和判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FE7-PlanarGeneralPositionRigidityAndWeakSaturation",
+  "review_scope": {
+    "boundary_cases": "At three vertices the edge count forces a triangle and no additions are needed.",
+    "correspondence": {
+      "conclusion": "The graph can be completed one missing edge at a time, each creating a new $K_4$, if and only if every planar placement in general position gives rank $2n-3$. General position requires affine independence on each set of at most three vertices.",
+      "correspondence": "The two sides of the equivalence are completion by four-cliques and full rank for every general-position placement.",
+      "definitions": "Let $G$ be a simple graph on $n\\ge3$ vertices with $2n-3$ edges. Assume the planar rigidity matrix has rank $2n-3$ whenever the placement coordinates are algebraically independent over $\\mathbb Q$. Each edge row has opposite displacement vectors at its ends and zeros elsewhere.",
+      "hypotheses": "Section 1 defines rank rigidity for at least d+1 vertices. Here d equals two.",
+      "reviewer": "site-review-64HAeaRpswEKyOAj-22BwDH9FvhG2M55unD6vO39eW0",
+      "scope": "p. 4, Theorem 1.5",
+      "source_statement": "Theorem 1.5. Let G be a minimally 2-rigid graph. Then G is K4-weakly saturated if\nand only if every general-position realization of G in R2 is infinitesimally rigid."
+    },
+    "dependencies": "SimpleGraph, Matrix.rank and affine independence.",
+    "domains": "Finite simple graphs and placements in the real plane.",
+    "nonvacuity": "A triangle in general position has rank three.",
+    "preparer": "site-publication-f863a3b29c5eb4a62178b61e4e0e5b71fe70f861",
+    "reviewer": "site-review-64HAeaRpswEKyOAj-22BwDH9FvhG2M55unD6vO39eW0",
+    "source_sha256": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5",
+    "target_digest": "1da529bd310900cf174c70a089203b5a3adb90f4814f9612f6a909d33731c9ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 4, Theorem 1.5",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove the converse in Section 4.2 and cite Kalai for the forward implication.",
+    "revision": "f863a3b29c5eb4a62178b61e4e0e5b71fe70f861",
+    "sha256": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5"
+  },
+  "source_digest": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5",
+  "sources": {
+    "README.md": {
+      "sha256": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ G : SimpleGraph (Fin n),\n    G.edgeSet.ncard = 2*n - 3 →\n    (∀ p : Fin n → Fin 2 → ℝ,\n      AlgebraicIndependent ℚ (fun z : Fin n × Fin 2 => p z.1 z.2) → rankRigid G p) →\n    (Relation.ReflTransGen (completesClique 2) G ⊤ ↔\n      ∀ p : Fin n → Fin 2 → ℝ,\n        (∀ S : Finset (Fin n), S.card ≤ 3 →\n          AffineIndependent ℝ (fun i : ↥S => p i.val)) → rankRigid G p)",
+    "state": "preparing",
+    "target_digest": "1da529bd310900cf174c70a089203b5a3adb90f4814f9612f6a909d33731c9ca"
+  },
+  "target_id": "proposition"
+}

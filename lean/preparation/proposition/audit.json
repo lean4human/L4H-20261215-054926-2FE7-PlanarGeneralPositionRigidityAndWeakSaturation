@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At three vertices the count forces the triangle and the completion sequence may be empty.",
+      "clause": "planar-equivalence",
+      "conclusion": "In both directions weak saturation is equivalent to full rigidity rank at all general-position placements.",
+      "definitions": "Weak saturation is closure under a single missing-edge completion of a four-clique. General position is affine independence for every subset of size at most three.",
+      "dependencies": "Kalai establishes the forward implication and the separator factorization supports the reverse induction.",
+      "hypotheses": "Graph minimality uses exactly twice its order minus three edges and full rank at generic placements.",
+      "nonvacuity": "The real triangle with vertices zero and the two basis vectors is an admissible general-position placement.",
+      "quantifiers": "The dimension is fixed to two while the proposition covers every graph on at least three labels.",
+      "scope_and_credit": "Dubin and Peled state the planar equivalence in Theorem 1.5 and prove the converse on page fourteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e0084e32e4520b26b4a53a3c99f8fff44dbffb7201c4fe5805390ab4a9aa219",
+  "repository": "lean4human/L4H-20261215-054926-2FE7-PlanarGeneralPositionRigidityAndWeakSaturation",
+  "reviewer_operation": "site-review-64HAeaRpswEKyOAj-22BwDH9FvhG2M55unD6vO39eW0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension is fixed to two while the proposition covers every graph on at least three labels. In both directions weak saturation is equivalent to full rigidity rank at all general-position placements. Kalai establishes the forward implication and the separator factorization supports the reverse induction. Dubin and Peled state the planar equivalence in Theorem 1.5 and prove the converse on page fourteen.",
+  "source_digest": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5",
+  "target_id": "proposition"
+}
