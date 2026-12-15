@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FE7-PlanarGeneralPositionRigidityAndWeakSaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1da529bd310900cf174c70a089203b5a3adb90f4814f9612f6a909d33731c9ca",
+      "source": {
+        "revision": "f863a3b29c5eb4a62178b61e4e0e5b71fe70f861",
+        "path": "README.md",
+        "sha256": "36efb687738ad2243d6f1ea7059edec8aa5a92343e5416f278a6ffeab2efabd5",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 4, Theorem 1.5",
+        "prior_credit": "Dubin and Peled prove the converse in Section 4.2 and cite Kalai for the forward implication."
+      },
+      "reading": {
+        "en": {
+          "statement": "The graph can be completed one missing edge at a time, each creating a new $K_4$, if and only if every planar placement in general position gives rank $2n-3$. General position requires affine independence on each set of at most three vertices.",
+          "title": "A planar converse for weak saturation by four-cliques",
+          "value": "The planar converse and the forward implication together characterize minimal planar rigidity with universal rank in general position."
+        },
+        "zh": {
+          "statement": "图能逐条补齐缺边且每次都形成新的 $K_4$，当且仅当每个一般位置平面实现都使刚性矩阵的秩等于 $2n-3$。一般位置要求任意至多三个顶点的像仿射无关。",
+          "title": "平面极小刚性图的四阶团弱饱和判据",
+          "value": "在极小刚性条件下给出四阶团弱饱和的平面判据。"
+        }
+      }
+    }
+  }
 }
